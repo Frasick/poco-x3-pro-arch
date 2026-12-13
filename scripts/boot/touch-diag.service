@@ -1,0 +1,11 @@
+[Unit]
+Description=Raw touch event capture
+After=multi-user.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecStart=/usr/local/bin/touch-diag.sh
+
+[Install]
+WantedBy=multi-user.target

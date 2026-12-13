@@ -1,0 +1,14 @@
+[Unit]
+Description=Bluetooth public address for hci0 (QCA WCN3990)
+Documentation=file:///root/README-boot-tweaks.txt
+After=systemd-modules-load.service
+Before=bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/bin/bt-set-address.py AA:BB:CC:DD:EE:FF
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

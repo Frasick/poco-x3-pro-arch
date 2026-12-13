@@ -1,0 +1,11 @@
+[Unit]
+Description=QRTR transports (needed for QMI to the modem and wifi)
+Before=pd-mapper.service rmtfs.service tqftpserv.service modem-boot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/modprobe -a qrtr qrtr-smd
+
+[Install]
+WantedBy=multi-user.target

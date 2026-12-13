@@ -1,0 +1,11 @@
+[Unit]
+Description=Wifi/ath10k diagnostics
+After=multi-user.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecStart=/usr/local/bin/net-diag.sh
+
+[Install]
+WantedBy=multi-user.target

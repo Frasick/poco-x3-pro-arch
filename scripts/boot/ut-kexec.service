@@ -1,0 +1,11 @@
+[Unit]
+Description=Kexec into Ubuntu Touch when utboot=1
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kexec-ut.sh
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

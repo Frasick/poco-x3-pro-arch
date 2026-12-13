@@ -1,0 +1,14 @@
+[Unit]
+Description=Boot modem DSP so the WCN3990 wifi firmware gets loaded
+After=qrtr-smd.service pd-mapper.service tqftpserv.service
+Requires=qrtr-smd.service
+Wants=pd-mapper.service tqftpserv.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/modem-up.sh
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

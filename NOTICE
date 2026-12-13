@@ -1,0 +1,31 @@
+# NOTICE
+
+## Firmware
+
+`firmware/vayu/crbtfw21.tlv`, `firmware/vayu/crnv21.b47`, `firmware/vayu/crnv21.bin`
+
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+All rights reserved.
+
+These are unmodified vendor firmware images extracted from the author's own device
+(`/vendor/bt_firmware/image/`). They are not covered by this repository's MIT license and no
+license, express or implied, is granted for them. They are provided solely so that an owner of the
+same hardware can restore Bluetooth functionality on their own device.
+
+If you are a rights holder and want them removed, open an issue and they will be deleted.
+
+## Third-party components referenced but not included
+
+- **Linux kernel** (`7.0.0-sm8150`, mainline postmarketOS tree) — GPL-2.0.
+  The `q6asm-dai.c` change is a one-line format mask, described in `docs/*/audio.md`.
+- **BlueZ** — GPL-2.0. Only the public mgmt API is used by `bt-set-address.py`.
+- **rmtfs**, **pd-mapper**, **tqftpserv** — BSD-3-Clause, from the postmarketOS project.
+  Build instructions: <https://gitlab.com/postmarketOS/pmaports>.
+- **Hangover**, **Box64**, **FEX-Emu**, **DXVK**, **Wine** — referenced in the Steam write-up only;
+  no binaries are redistributed here.
+
+## Privacy
+
+All device-specific identifiers (Bluetooth MAC, hostnames, user paths that are not the generic
+`user`) were replaced with placeholders before publication. Firmware checksums are kept because they
+are needed to identify the correct blobs.

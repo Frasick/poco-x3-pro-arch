@@ -1,0 +1,12 @@
+[Unit]
+Description=Enable the vayu speaker I2S route
+After=sound.target
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/audio-route.sh
+
+[Install]
+WantedBy=multi-user.target

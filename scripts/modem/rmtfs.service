@@ -1,0 +1,13 @@
+[Unit]
+Description=Qualcomm remotefs service
+After=qrtr-smd.service
+Requires=qrtr-smd.service
+ConditionPathExists=/dev/qcom_rmtfs_mem1
+
+[Service]
+ExecStart=/usr/local/bin/rmtfs -r -P -s
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

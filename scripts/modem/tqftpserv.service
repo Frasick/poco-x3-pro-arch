@@ -1,0 +1,13 @@
+[Unit]
+Description=QRTR TFTP service
+After=qrtr-smd.service pd-mapper.service
+Requires=qrtr-smd.service
+
+[Service]
+ExecStart=/usr/local/bin/tqftpserv
+Restart=always
+RestartSec=1
+StateDirectory=tqftpserv
+
+[Install]
+WantedBy=multi-user.target

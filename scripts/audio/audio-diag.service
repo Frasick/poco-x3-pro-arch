@@ -1,0 +1,11 @@
+[Unit]
+Description=ALSA UCM diagnostics
+After=multi-user.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecStart=/usr/local/bin/audio-diag.sh
+
+[Install]
+WantedBy=multi-user.target
